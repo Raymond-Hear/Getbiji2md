@@ -3,1292 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="筛选和预览得到大脑笔记，下载原文或 AI 总结为 Markdown，方便备份、归档和迁移。">
-  <meta property="og:title" content="Get2MD｜导出得到大脑笔记">
-  <meta property="og:description" content="当你想备份、归档或迁移得到大脑内容时，Get2MD 让你先筛选、先确认、再导出 Markdown。">
+  <meta name="description" content="Get2MD 是一个开源、本地优先的轻量工具，把得到大脑中的笔记导出为 Markdown，用于本地备份、Obsidian 知识管理与 AI 工作流。你的知识，理应属于你。">
+  <meta property="og:title" content="Get2MD｜你的笔记，理应属于你">
+  <meta property="og:description" content="将得到大脑中的笔记导出为 Markdown，让积累的知识回到自己的手中。开源、本地优先、MIT 许可。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://get2md.lingfengraymond.top/">
   <meta property="og:image" content="https://get2md.lingfengraymond.top/icons/icon512.png">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#131718">
+  <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://get2md.lingfengraymond.top/">
   <link rel="manifest" href="site.webmanifest">
   <link rel="icon" type="image/png" sizes="16x16" href="icons/icon16.png">
   <link rel="icon" type="image/png" sizes="48x48" href="icons/icon48.png">
   <link rel="icon" type="image/png" sizes="128x128" href="icons/icon128.png">
   <link rel="apple-touch-icon" href="icons/icon512.png">
-  <title>Get2MD｜导出得到大脑笔记</title>
-  <style>
-    :root {
-      --bg: #131718;
-      --bg-soft: #1b2022;
-      --panel: rgba(255, 255, 255, 0.05);
-      --panel-strong: rgba(255, 255, 255, 0.08);
-      --line: rgba(255, 255, 255, 0.12);
-      --text: #edf0eb;
-      --muted: #a7b0aa;
-      --paper: #f3f1ec;
-      --paper-line: rgba(19, 23, 24, 0.1);
-      --paper-text: #17201d;
-      --paper-muted: #65716b;
-      --brand: #2e8f81;
-      --brand-deep: #1f6d62;
-      --accent: #f08a39;
-      --accent-soft: #ffb16d;
-      --shadow-dark: 0 24px 64px rgba(0, 0, 0, 0.34);
-      --shadow-light: 0 18px 44px rgba(15, 18, 20, 0.08);
-      --radius: 8px;
-      --container: min(1180px, calc(100vw - 40px));
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 18% 12%, rgba(240, 138, 57, 0.26), transparent 26%),
-        radial-gradient(circle at 82% 18%, rgba(46, 143, 129, 0.18), transparent 24%),
-        linear-gradient(180deg, #161a1b 0%, #0f1314 100%);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .site-shell {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .site-shell::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 100% 36px;
-      opacity: 0.45;
-    }
-
-    .wrap {
-      width: var(--container);
-      margin: 0 auto;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(18px);
-      background: rgba(15, 19, 20, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .topbar-inner {
-      width: var(--container);
-      margin: 0 auto;
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: 0;
-    }
-
-    .brand img {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
-    }
-
-    .brand-copy small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .nav-links,
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link,
-    .btn {
-      min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .nav-link {
-      color: var(--muted);
-    }
-
-    .nav-link:hover,
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn {
-      border: 1px solid transparent;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent) 0%, #ff7d2f 100%);
-      color: #1d120a;
-      box-shadow: 0 14px 32px rgba(240, 138, 57, 0.22);
-    }
-
-    .hero {
-      padding: 52px 0 64px;
-    }
-
-    .hero-panel {
-      position: relative;
-      min-height: 620px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
-      gap: 36px;
-      padding: 54px 46px 42px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
-        radial-gradient(circle at 56% 38%, rgba(255, 196, 120, 0.28), transparent 26%),
-        linear-gradient(130deg, #231f1b 10%, #1a1e1f 56%, #121516 100%);
-      box-shadow: var(--shadow-dark);
-      overflow: hidden;
-    }
-
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      inset: auto 18% 16% 24%;
-      height: 168px;
-      background: linear-gradient(90deg, rgba(255, 210, 138, 0), rgba(255, 210, 138, 0.72), rgba(255, 210, 138, 0));
-      filter: blur(16px);
-      opacity: 0.5;
-      transform: skewY(-9deg);
-      pointer-events: none;
-    }
-
-    .hero-copy,
-    .hero-preview {
-      position: relative;
-      z-index: 1;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f7d1a5;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 720px;
-      margin-top: 24px;
-      font-size: clamp(40px, 7vw, 72px);
-      line-height: 0.98;
-      letter-spacing: 0;
-    }
-
-    .lead {
-      max-width: 520px;
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.8;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 26px;
-    }
-
-    .trust-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      min-height: 34px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.04);
-      color: #dbe2dc;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .hero-preview {
-      align-self: center;
-    }
-
-    .preview-stack {
-      display: grid;
-      gap: 14px;
-    }
-
-    .preview-card {
-      border-radius: var(--radius);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(14, 17, 18, 0.58);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22);
-    }
-
-    .preview-card.header {
-      padding: 18px;
-    }
-
-    .preview-card.main {
-      padding: 18px;
-    }
-
-    .preview-card.main .workflow-list {
-      gap: 10px;
-    }
-
-    .preview-headline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .preview-headline strong {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .preview-badge {
-      min-height: 28px;
-      padding: 0 10px;
-      border-radius: 999px;
-      background: rgba(46, 143, 129, 0.14);
-      color: #9be0d4;
-      display: inline-flex;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .token-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .token {
-      padding: 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .token span,
-    .mini-line,
-    .step-note,
-    .faq-answer,
-    .privacy-copy p,
-    .section-copy p,
-    .value-copy p,
-    .footer-note,
-    .subtle-note {
-      color: var(--muted);
-    }
-
-    .token strong {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .token span {
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .workflow-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .workflow-item {
-      display: grid;
-      grid-template-columns: 38px minmax(0, 1fr);
-      gap: 12px;
-      align-items: start;
-      padding: 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .workflow-index {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      background: rgba(240, 138, 57, 0.12);
-      color: #ffbe84;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .workflow-item strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 4px;
-    }
-
-    .workflow-item span {
-      color: #cad2cc;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .hero-subnote {
-      margin-top: 44px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      max-width: 420px;
-      color: #c8d0ca;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .paper-section {
-      background: var(--paper);
-      color: var(--paper-text);
-    }
-
-    .band {
-      padding: 88px 0;
-      border-top: 1px solid var(--paper-line);
-    }
-
-    .band-intro {
-      display: grid;
-      grid-template-columns: minmax(0, 0.8fr) minmax(260px, 0.55fr);
-      gap: 32px;
-      align-items: end;
-      margin-bottom: 28px;
-    }
-
-    .section-label {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 12px;
-    }
-
-    h2 {
-      font-size: clamp(30px, 5vw, 56px);
-      line-height: 1.02;
-      letter-spacing: 0;
-    }
-
-    .section-copy p,
-    .privacy-copy p {
-      font-size: 16px;
-      line-height: 1.9;
-      color: var(--paper-muted);
-    }
-
-    .feature-grid,
-    .privacy-grid,
-    .faq-grid,
-    .footer-grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .feature-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .feature-card,
-    .privacy-card,
-    .faq-item {
-      padding: 24px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: var(--shadow-light);
-    }
-
-    .feature-card {
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .feature-kicker {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .feature-card strong,
-    .privacy-card strong {
-      display: block;
-      margin-top: 16px;
-      font-size: 22px;
-      line-height: 1.2;
-    }
-
-    .feature-card p,
-    .privacy-card p,
-    .subtle-note {
-      margin-top: 14px;
-      font-size: 15px;
-      line-height: 1.85;
-      color: var(--paper-muted);
-    }
-
-    .workflow-band {
-      display: grid;
-      grid-template-columns: minmax(0, 0.76fr) minmax(320px, 0.92fr);
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .workflow-summary,
-    .workflow-board {
-      padding: 28px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: var(--shadow-light);
-    }
-
-    .workflow-summary ul {
-      list-style: none;
-      display: grid;
-      gap: 18px;
-      margin-top: 18px;
-    }
-
-    .workflow-summary li {
-      padding-top: 16px;
-      border-top: 1px solid rgba(23, 32, 29, 0.09);
-    }
-
-    .workflow-summary li strong {
-      display: block;
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-
-    .workflow-summary li p,
-    .mini-line {
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--paper-muted);
-    }
-
-    .board-shell {
-      display: grid;
-      gap: 14px;
-      height: 100%;
-    }
-
-    .motion-frame {
-      position: relative;
-      height: 100%;
-      min-height: 520px;
-      overflow: hidden;
-      border-radius: 8px;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: #fffdfa;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-    }
-
-    .inline-demo {
-      position: relative;
-      height: 100%;
-      min-height: 520px;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-      gap: 12px;
-      padding: 14px;
-      background:
-        radial-gradient(circle at 18% 8%, rgba(240, 138, 57, 0.12), transparent 24%),
-        radial-gradient(circle at 86% 12%, rgba(46, 143, 129, 0.10), transparent 24%),
-        linear-gradient(180deg, #fffefa 0%, #f5f1e9 100%);
-    }
-
-    .inline-demo-hero {
-      position: relative;
-      overflow: hidden;
-      min-height: 102px;
-      padding: 16px 18px;
-      border-radius: 8px;
-      color: #edf0eb;
-      background:
-        radial-gradient(circle at 58% 42%, rgba(255, 196, 120, 0.22), transparent 28%),
-        linear-gradient(130deg, #231f1b 10%, #1a1e1f 58%, #121516 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .inline-demo-hero::after {
-      content: "";
-      position: absolute;
-      left: 30%;
-      right: 10%;
-      bottom: -18px;
-      height: 74px;
-      background: linear-gradient(90deg, rgba(255, 210, 138, 0), rgba(255, 210, 138, 0.54), rgba(255, 210, 138, 0));
-      filter: blur(14px);
-      transform: skewY(-7deg);
-      pointer-events: none;
-    }
-
-    .inline-demo-hero strong {
-      position: relative;
-      z-index: 1;
-      display: block;
-      max-width: 560px;
-      font-size: 20px;
-      line-height: 1.22;
-    }
-
-    .inline-demo-hero span {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      width: fit-content;
-      margin-bottom: 10px;
-      min-height: 26px;
-      align-items: center;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.06);
-      color: #f7d1a5;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .inline-demo-body {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) auto;
-      gap: 12px;
-      min-height: 0;
-    }
-
-    .inline-demo-main,
-    .inline-demo-steps {
-      border-radius: 8px;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 18px 38px rgba(15, 18, 20, 0.08);
-    }
-
-    .inline-demo-main {
-      padding: 12px;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-      gap: 12px;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    .demo-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: #fffefa;
-    }
-
-    .demo-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .demo-chip,
-    .demo-tag {
-      min-height: 28px;
-      display: inline-flex;
-      align-items: center;
-      padding: 0 9px;
-      border-radius: 999px;
-      background: rgba(46, 143, 129, 0.12);
-      color: #235f57;
-      font-size: 11px;
-      font-weight: 800;
-      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .demo-chip.is-active,
-    .demo-tag.is-active {
-      transform: translateY(-1px);
-      background: rgba(240, 138, 57, 0.14);
-      color: #bf6118;
-      box-shadow: 0 0 0 5px rgba(240, 138, 57, 0.08);
-    }
-
-    .demo-toolbar-badge {
-      white-space: nowrap;
-      color: #56635e;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .demo-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      min-height: 0;
-    }
-
-    .demo-panel {
-      min-width: 0;
-      min-height: 126px;
-      overflow: hidden;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: #fffefa;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .demo-panel.is-active {
-      transform: translateY(-1px);
-      border-color: rgba(240, 138, 57, 0.26);
-      box-shadow: 0 0 0 6px rgba(240, 138, 57, 0.08);
-    }
-
-    .demo-panel-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 9px;
-      flex-wrap: wrap;
-    }
-
-    .demo-panel-head strong {
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .demo-panel-head span,
-    .demo-meta,
-    .demo-status {
-      color: #66716b;
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    .demo-search {
-      min-height: 38px;
-      display: flex;
-      align-items: center;
-      padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      color: #7a847f;
-      font-size: 11px;
-      background: #fff;
-    }
-
-    .demo-tags,
-    .demo-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .demo-list {
-      display: grid;
-      gap: 8px;
-    }
-
-    .demo-note {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: rgba(255, 255, 255, 0.9);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .demo-note.is-active {
-      transform: translateY(-1px);
-      border-color: rgba(46, 143, 129, 0.24);
-      box-shadow: 0 12px 22px rgba(46, 143, 129, 0.10);
-    }
-
-    .demo-note strong {
-      display: block;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .demo-preview {
-      grid-column: span 1;
-    }
-
-    .demo-lines {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .demo-line {
-      height: 9px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(46, 143, 129, 0.16), rgba(240, 138, 57, 0.12));
-    }
-
-    .demo-line.short {
-      width: 56%;
-    }
-
-    .demo-action {
-      min-height: 34px;
-      padding: 0 11px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 900;
-      background: #edf4f2;
-      color: #225f57;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .demo-action.primary {
-      background: linear-gradient(135deg, var(--accent), #de7424);
-      color: #1d120a;
-    }
-
-    .demo-action.is-active {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 24px rgba(240, 138, 57, 0.18);
-    }
-
-    .inline-demo-steps {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      align-content: stretch;
-      padding: 10px;
-    }
-
-    .demo-step {
-      position: relative;
-      min-width: 0;
-      min-height: 76px;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: rgba(255, 255, 255, 0.72);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .demo-step.is-active {
-      transform: translateY(-1px);
-      border-color: rgba(240, 138, 57, 0.24);
-      box-shadow: 0 12px 22px rgba(240, 138, 57, 0.10);
-    }
-
-    .demo-step span {
-      width: 20px;
-      height: 20px;
-      margin-bottom: 6px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      background: rgba(240, 138, 57, 0.14);
-      color: #c9681f;
-      font-size: 11px;
-      font-weight: 900;
-    }
-
-    .demo-step strong {
-      display: block;
-      margin-bottom: 2px;
-      font-size: 11px;
-      line-height: 1.35;
-    }
-
-    .demo-step p {
-      margin: 0;
-      color: #66716b;
-      font-size: 10px;
-      line-height: 1.45;
-    }
-
-    .demo-cursor {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 28px;
-      height: 34px;
-      pointer-events: none;
-      z-index: 6;
-      transform: translate(650px, 96px);
-      transition: transform 0.68s cubic-bezier(0.25, 1, 0.5, 1);
-      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
-    }
-
-    .demo-cursor::after {
-      content: "";
-      position: absolute;
-      left: 4px;
-      top: 3px;
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      border: 2px solid rgba(240, 138, 57, 0.24);
-      transform: scale(0.4);
-      opacity: 0;
-    }
-
-    .demo-cursor.is-clicking::after {
-      animation: demoClickPulse 0.45s ease-out forwards;
-    }
-
-    @keyframes demoClickPulse {
-      0% { transform: scale(0.4); opacity: 0.8; }
-      100% { transform: scale(1.8); opacity: 0; }
-    }
-
-    .board-toolbar,
-    .board-window {
-      border-radius: 8px;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: #fbfaf7;
-    }
-
-    .board-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 16px;
-    }
-
-    .toolbar-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .toolbar-chip {
-      min-height: 30px;
-      padding: 0 10px;
-      border-radius: 999px;
-      background: #eff3ef;
-      color: #36413d;
-      display: inline-flex;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .board-window {
-      padding: 16px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .board-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(180px, 0.8fr);
-      gap: 12px;
-    }
-
-    .board-panel {
-      padding: 16px;
-      border-radius: 8px;
-      background: #ffffff;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-    }
-
-    .board-panel strong {
-      display: block;
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
-
-    .line-stack {
-      display: grid;
-      gap: 8px;
-    }
-
-    .line {
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(46, 143, 129, 0.18), rgba(46, 143, 129, 0.06));
-    }
-
-    .line.short {
-      width: 48%;
-    }
-
-    .line.medium {
-      width: 70%;
-    }
-
-    .line.accent {
-      background: linear-gradient(90deg, rgba(240, 138, 57, 0.34), rgba(240, 138, 57, 0.1));
-      width: 62%;
-    }
-
-    .export-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .export-chip {
-      padding: 14px;
-      border-radius: 8px;
-      background: #f5f6f1;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-    }
-
-    .export-chip strong {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 6px;
-    }
-
-    .privacy-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .faq-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .faq-item {
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .faq-item summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 22px 24px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 18px;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary::after {
-      content: "+";
-      font-size: 22px;
-      line-height: 1;
-      color: var(--accent);
-      flex: 0 0 auto;
-    }
-
-    .faq-item[open] summary::after {
-      content: "-";
-    }
-
-    .faq-answer {
-      padding: 0 24px 24px;
-      font-size: 15px;
-      line-height: 1.85;
-      color: var(--paper-muted);
-      border-top: 1px solid rgba(23, 32, 29, 0.08);
-    }
-
-    .faq-answer ul {
-      margin-top: 10px;
-      padding-left: 18px;
-    }
-
-    .faq-answer li {
-      margin-top: 6px;
-    }
-
-    .final-band {
-      padding: 88px 0 96px;
-      background: linear-gradient(180deg, #111516 0%, #0d1112 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .final-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(280px, 0.55fr);
-      gap: 28px;
-      align-items: center;
-      padding: 34px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background:
-        radial-gradient(circle at 88% 30%, rgba(240, 138, 57, 0.18), transparent 24%),
-        rgba(255, 255, 255, 0.03);
-      box-shadow: var(--shadow-dark);
-    }
-
-    .final-panel p {
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.85;
-    }
-
-    .final-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .footer {
-      padding: 24px 0 42px;
-      background: #0d1112;
-    }
-
-    .footer-grid {
-      grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(180px, 0.45fr));
-      align-items: start;
-    }
-
-    .footer-title {
-      font-size: 28px;
-      line-height: 1.1;
-      margin-bottom: 10px;
-    }
-
-    .footer-group strong {
-      display: block;
-      margin-bottom: 10px;
-      color: #f0f3ee;
-      font-size: 15px;
-    }
-
-    .footer-links {
-      display: grid;
-      gap: 8px;
-    }
-
-    .footer-links a,
-    .footer-note a {
-      color: var(--muted);
-    }
-
-    .footer-links a:hover,
-    .footer-note a:hover {
-      color: var(--text);
-    }
-
-    .footer-note {
-      margin-top: 18px;
-      font-size: 13px;
-      line-height: 1.8;
-      color: var(--muted);
-    }
-
-    @media (max-width: 1080px) {
-      .hero-panel,
-      .band-intro,
-      .workflow-band,
-      .final-panel,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .topbar-inner {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        padding: 16px 0;
-      }
-
-      .nav-links,
-      .topbar-actions {
-        align-items: flex-start;
-        width: 100%;
-      }
-
-      .hero-panel {
-        min-height: auto;
-      }
-
-      .feature-grid,
-      .privacy-grid,
-      .faq-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .inline-demo-body,
-      .demo-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .inline-demo-steps {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .final-actions {
-        justify-content: flex-start;
-      }
-    }
-
-    @media (max-width: 720px) {
-      :root {
-        --container: min(100vw - 20px, 100%);
-      }
-
-      .hero {
-        padding-top: 24px;
-      }
-
-      .hero-panel,
-      .workflow-summary,
-      .workflow-board,
-      .feature-card,
-      .value-card,
-      .privacy-card,
-      .final-panel {
-        padding: 22px;
-      }
-
-      .nav-links,
-      .topbar-actions,
-      .hero-actions,
-      .final-actions {
-        width: 100%;
-      }
-
-      .nav-links {
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .nav-link,
-      .btn {
-        width: 100%;
-      }
-
-      .token-grid,
-      .export-grid,
-      .board-row,
-      .inline-demo-steps {
-        grid-template-columns: 1fr;
-      }
-
-      .motion-frame,
-      .inline-demo {
-        min-height: 760px;
-      }
-
-      .inline-demo {
-        padding: 10px;
-      }
-
-      .demo-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .demo-cursor {
-        display: none;
-      }
-
-      .band,
-      .final-band {
-        padding: 72px 0;
-      }
-
-      .faq-item summary {
-        font-size: 17px;
-      }
-    }
-  </style>
+  <title>Get2MD｜你的笔记，理应属于你</title>
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
   <div class="site-shell">
@@ -1303,68 +33,127 @@
         </a>
 
         <nav class="nav-links" aria-label="首页导航">
-          <a class="nav-link" href="#features">产品功能</a>
+          <a class="nav-link" href="#features">功能</a>
           <a class="nav-link" href="#capabilities">使用场景</a>
-          <a class="nav-link" href="#workflow">怎么开始</a>
+          <a class="nav-link" href="#workflow">使用指南</a>
+          <a class="nav-link" href="#story">项目故事</a>
+          <a class="nav-link" href="https://github.com/Raymond-Hear/Getbiji2md" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
 
         <div class="topbar-actions">
-          <a class="btn btn-secondary" href="https://github.com/Raymond-Hear/Getbiji2md" target="_blank" rel="noopener noreferrer">查看源码</a>
-          <a class="btn btn-primary" href="app.html">打开导出工具</a>
+          <a class="btn btn-secondary" href="https://github.com/Raymond-Hear/Getbiji2md/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a>
+          <a class="btn btn-primary" href="app.html">开始使用</a>
         </div>
       </div>
     </header>
 
     <main>
       <section class="hero">
-        <div class="wrap">
-          <div class="hero-panel">
-            <div class="hero-copy">
-              <span class="eyebrow">For Dedao Brain</span>
-              <h1>把得到大脑笔记导出为 Markdown</h1>
-              <p class="lead">下载原文或 AI 总结，方便本地备份、归档和迁移。</p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Open Source · Your Knowledge, Your Files</span>
+            <h1>你的笔记，<br><span class="accent">理应属于你。</span></h1>
+            <p class="lead">将得到大脑中的笔记导出为 Markdown，让积累的知识回到自己的手中——用于本地备份、Obsidian 知识管理，或你自己的 AI 工作流。</p>
 
-              <div class="hero-actions">
-                <a class="btn btn-primary" href="app.html">打开导出工具</a>
-                <a class="btn btn-secondary" href="#workflow">先看怎么用</a>
-              </div>
-
-              <div class="trust-row" aria-label="使用说明">
-                <span class="trust-pill">本地浏览器处理</span>
-                <span class="trust-pill">先预览再导出</span>
-                <span class="trust-pill">MIT 开源</span>
-              </div>
-
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="app.html">开始导出 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+              <a class="btn btn-secondary" href="https://github.com/Raymond-Hear/Getbiji2md" target="_blank" rel="noopener noreferrer">查看源码 ↗</a>
             </div>
 
-            <aside class="hero-preview" aria-label="工具预览">
-              <div class="preview-stack">
-                <div class="preview-card header">
-                  <div class="preview-headline">
-                    <strong>从同步到导出，一条路径走完</strong>
-                    <span class="preview-badge">仅在本地处理</span>
-                  </div>
-                  <div class="token-grid">
-                    <div class="token">
-                    <strong>同步笔记</strong>
-                    <span>从得到大脑读取笔记。</span>
-                    </div>
-                    <div class="token">
-                    <strong>筛选笔记</strong>
-                    <span>按知识库、标签或关键词查找。</span>
-                    </div>
-                    <div class="token">
-                    <strong>预览内容</strong>
-                    <span>查看原文、图片和 AI 总结。</span>
-                    </div>
-                    <div class="token">
-                    <strong>保存到本地</strong>
-                    <span>单篇下载为 Markdown，多篇打包为 ZIP。</span>
-                    </div>
-                  </div>
+            <div class="trust-row" aria-label="项目说明">
+              <span class="trust-pill">免费开源</span>
+              <span class="trust-pill">本地浏览器处理</span>
+              <span class="trust-pill">MIT License</span>
+            </div>
+          </div>
+
+          <aside class="hero-preview" aria-label="转换演示">
+            <div class="convert">
+              <div class="convert-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span>GET2MD — 转换演示</span>
+                <span class="tag">仅在本地处理</span>
+              </div>
+
+              <div class="convert-body">
+                <div class="convert-col">
+                  <div class="convert-col-title"><b>得到大脑</b><span>我的知识库</span></div>
+                  <div class="convert-item done"><span class="k">1</span>关于知识管理的思考</div>
+                  <div class="convert-item done"><span class="k">2</span>如何建立阅读系统</div>
+                  <div class="convert-item done"><span class="k">3</span>写作与表达</div>
+                  <div class="convert-item"><span class="k">4</span>我的年度阅读笔记</div>
+                </div>
+
+                <div class="convert-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                </div>
+
+                <div class="convert-col">
+                  <div class="convert-col-title"><b>本地 Markdown</b><span>我的知识库 /</span></div>
+                  <div class="convert-file" style="animation-delay:.15s">知识管理.md <span class="ext">md</span></div>
+                  <div class="convert-file" style="animation-delay:.42s">阅读系统.md <span class="ext">md</span></div>
+                  <div class="convert-file" style="animation-delay:.69s">写作与表达.md <span class="ext">md</span></div>
+                  <div class="convert-file" style="animation-delay:.96s">年度阅读笔记.md <span class="ext">md</span></div>
                 </div>
               </div>
-            </aside>
+
+              <div class="convert-status">
+                <span><i class="led"></i>3 篇笔记已导出 · 文件保存在你的设备上</span>
+                <span>开放格式，随时可迁移</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="flow-strip" aria-label="知识流向">
+        <div class="flow-strip-inner">
+          <div class="flow-label">从得到大脑，到你的个人知识库<small>Where your notes go</small></div>
+          <div class="flow-tools">
+            <span>Obsidian</span>
+            <span class="hi">Markdown</span>
+            <span>Logseq</span>
+            <span>AI Agent</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="flow-title">
+        <div class="wrap">
+          <div class="band-intro">
+            <div>
+              <div class="section-label">Let Knowledge Flow</div>
+              <h2 id="flow-title">让知识自由流动。</h2>
+            </div>
+            <div class="section-copy">
+              <p>知识不该停在某一个平台里。同步、筛选、导出，三步把它变成你可以长期保存、检索和复用的文件。</p>
+            </div>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div>
+                <span class="feature-kicker">01 / Sync</span>
+                <strong>同步笔记</strong>
+                <p>读取你在得到大脑里的知识库、笔记与 AI 总结。</p>
+              </div>
+              <span class="subtle-note">凭证只保存在当前浏览器。</span>
+            </article>
+            <article class="feature-card">
+              <div>
+                <span class="feature-kicker">02 / Review</span>
+                <strong>筛选与预览</strong>
+                <p>按知识库、标签、类型或关键词缩小范围，先看内容再决定。</p>
+              </div>
+              <span class="subtle-note">原文与 AI 总结分开查看。</span>
+            </article>
+            <article class="feature-card">
+              <div>
+                <span class="feature-kicker">03 / Export</span>
+                <strong>批量导出</strong>
+                <p>单篇保存为 .md，多篇打包为 .zip，落到你自己的目录。</p>
+              </div>
+              <span class="subtle-note">开放格式，随时可迁移。</span>
+            </article>
           </div>
         </div>
       </section>
@@ -1464,14 +253,14 @@
                 <h2>开始使用</h2>
               </div>
               <div class="section-copy">
-                <p>在得到大脑开放平台获取 API Key 和 Client ID，再到工具页填写。</p>
+                <p>得到大脑开放平台现已面向所有用户开放，不需要会员。登录开放平台获取 API Key 和 Client ID，再到工具页填写。</p>
               </div>
             </div>
 
             <div class="workflow-band">
               <div class="workflow-summary">
                 <div class="section-label">4 steps</div>
-                <h3 style="font-size:32px; line-height:1.08;">四步完成导出</h3>
+                <h3>四步完成导出</h3>
                 <ul>
                   <li>
                     <strong>1. 连接得到大脑</strong>
@@ -1524,6 +313,11 @@
                               <span class="demo-tag">我的知识库</span>
                               <span class="demo-tag" data-demo-tag="export">导出</span>
                               <span class="demo-tag">Markdown</span>
+                            </div>
+                            <div class="demo-tags">
+                              <span class="demo-tag">最近使用</span>
+                              <span class="demo-tag">写作</span>
+                              <span class="demo-tag">课程笔记</span>
                             </div>
                           </div>
 
@@ -1665,7 +459,7 @@
                 <div class="faq-answer">
                   <ul>
                     <li>确认已经填写 API Key 和 Client ID。</li>
-                    <li>确认当前得到大脑账号具备开放平台能力和会员权限。</li>
+                    <li>确认已填写 API Key 和 Client ID。开放平台现已面向所有用户开放，不需要会员。</li>
                     <li>稍等片刻，再点击同步或继续同步。</li>
                   </ul>
                 </div>
@@ -1715,32 +509,50 @@
             </p>
           </div>
         </section>
+
+        <section id="story" class="story" aria-labelledby="story-title">
+          <div class="story-inner">
+            <div>
+              <div class="section-label">Why Get2MD</div>
+              <h2 id="story-title">为什么制作<br>Get2MD？</h2>
+            </div>
+            <div>
+              <div class="story-quote">
+                <p>平时想到什么、读到什么，我都顺手记在 Get 笔记（得到大脑）里。笔记越攒越多，它们一直待在那个 App 里，能读、能搜，但总感觉不完全属于我——想按自己的方式整理，想和在别处读到的东西放到一起，想留一份不依赖任何平台的备份，都不太顺手。</p>
+                <p>于是做了 Get2MD，只做一件事：把这些日常记录原原本本导出来，交回你自己手上。它是个很小的工具，没有账号、没有云，也不收集任何东西，凭证和笔记都只留在你的浏览器里。</p>
+                <p>我把它开源了。涉及个人知识资产的工具，代码最好能被看见；如果你也遇到过同样的麻烦，欢迎直接拿去改。</p>
+              </div>
+              <div class="story-sign">
+                <b>聆风Raymond · 独立开发者</b>
+                <span>A project by <a href="https://lingfengya.cn/" target="_blank" rel="noopener noreferrer">聆风Raymond</a> · <a href="https://github.com/Raymond-Hear/Getbiji2md" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <section class="final-band">
-        <div class="wrap">
-          <div class="final-panel">
-            <div>
-              <div class="section-label">Get started</div>
-              <h2 style="font-size:clamp(30px, 5vw, 54px); line-height:1.02;">开始导出你的笔记</h2>
-              <p>保存一份本地 Markdown 备份。</p>
-            </div>
+        <div class="final-panel">
+          <div>
+            <div class="section-label">Your Knowledge, Your Files</div>
+            <h2>把笔记带回自己手中</h2>
+            <p>保存一份本地 Markdown 备份，随时可用、随时可迁移。</p>
+          </div>
 
-            <div class="final-actions">
-              <a class="btn btn-secondary" href="#workflow">先看使用流程</a>
-              <a class="btn btn-primary" href="app.html">打开导出工具</a>
-            </div>
+          <div class="final-actions">
+            <a class="btn btn-secondary" href="#workflow">先看使用流程</a>
+            <a class="btn btn-primary" href="app.html">开始导出 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="wrap footer-grid">
+      <div class="footer-grid">
         <div>
           <div class="footer-title">Get2MD</div>
-          <p class="footer-note">把得到大脑笔记的原文或 AI 总结导出为 Markdown。</p>
-          <p class="footer-note">Copyright 2026 Raymond Hear. All rights reserved.</p>
+          <p class="footer-note">一个关于长期阅读、知识积累和数据所有权的独立开源项目。把得到大脑笔记导出为 Markdown，让知识回到自己手中。</p>
+          <p class="footer-note" style="margin-top:14px;">A project by 聆风Raymond.</p>
         </div>
 
         <div class="footer-group">
@@ -1748,8 +560,8 @@
           <div class="footer-links">
             <a href="#features">产品功能</a>
             <a href="#capabilities">使用场景</a>
-            <a href="#workflow">怎么开始</a>
-            <a href="#privacy">隐私说明</a>
+            <a href="#workflow">使用指南</a>
+            <a href="#story">项目故事</a>
             <a href="#faq">常见问题</a>
           </div>
         </div>
@@ -1761,8 +573,14 @@
             <a href="privacy.html">隐私说明</a>
             <a href="help.html">使用帮助</a>
             <a href="https://github.com/Raymond-Hear/Getbiji2md" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+            <a href="https://github.com/Raymond-Hear/Getbiji2md/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a>
           </div>
         </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Get2MD · A project by <a href="https://lingfengya.cn/" target="_blank" rel="noopener noreferrer">聆风Raymond</a></span>
+        <span>Open Source · Local First · MIT License</span>
+        <span>Copyright 2026 聆风Raymond.</span>
       </div>
     </footer>
   </div>
@@ -1812,40 +630,30 @@
       const sequence = [
         {
           id: "flow",
-          x: 632,
-          y: 96,
           results: "先理解结构，再进入操作。",
           detail: "点开一篇笔记后查看详情。",
           export: "先看到内容，再决定导出哪一份。"
         },
         {
           id: "filter",
-          x: 148,
-          y: 230,
           results: "标签被激活后，开始缩小结果范围。",
           detail: "先把范围收住，再看单篇内容。",
           export: "筛选先行，导出动作会更确定。"
         },
         {
           id: "results",
-          x: 445,
-          y: 238,
           results: "结果列表开始聚焦到更相关的内容。",
           detail: "现在可以挑一篇更值得看的笔记。",
           export: "先看结果变化，再决定导出内容。"
         },
         {
           id: "detail",
-          x: 398,
-          y: 410,
           results: "已选中一篇笔记。",
           detail: "详情已打开，可预览原文、图片和 AI 总结。",
           export: "看完详情再导出，心里会更有数。"
         },
         {
           id: "export",
-          x: 650,
-          y: 420,
           results: "内容已经确认。",
           detail: "内容已确认，可以直接进入导出动作。",
           export: "下载原文或 AI 总结都很直接，路径在这里收口。"
@@ -1854,6 +662,26 @@
 
       function toggleActive(items, attr, id) {
         items.forEach((item) => item.classList.toggle("is-active", item.dataset[attr] === id));
+      }
+
+      // 光标跟随目标元素实时定位，容器宽度变化也不会跑偏
+      const cursorTargets = {
+        flow: () => chips.find((chip) => chip.dataset.demoTarget === "flow"),
+        filter: () => panels.find((panel) => panel.dataset.demoPanel === "filter"),
+        results: () => primaryNote,
+        detail: () => panels.find((panel) => panel.dataset.demoPanel === "detail"),
+        export: () => exportButton
+      };
+
+      function moveCursor(target) {
+        if (!cursor || !target) return;
+        // 光标的实际定位父级是 .inline-demo-body（position: relative）
+        const anchor = demo.querySelector(".inline-demo-body") || demo;
+        const base = anchor.getBoundingClientRect();
+        const rect = target.getBoundingClientRect();
+        const x = rect.left - base.left + Math.min(rect.width * 0.58, rect.width - 10);
+        const y = rect.top - base.top + rect.height * 0.6;
+        cursor.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
       }
 
       function run(index) {
@@ -1872,7 +700,7 @@
         if (exportStatus) exportStatus.textContent = item.export;
 
         if (cursor) {
-          cursor.style.transform = `translate(${item.x}px, ${item.y}px)`;
+          moveCursor(cursorTargets[item.id]?.());
           cursor.classList.remove("is-clicking");
           void cursor.offsetWidth;
           cursor.classList.add("is-clicking");
@@ -1885,6 +713,10 @@
         current = (current + 1) % sequence.length;
         run(current);
       }, 2400);
+
+      window.addEventListener("resize", () => {
+        moveCursor(cursorTargets[sequence[current].id]?.());
+      });
     })();
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
