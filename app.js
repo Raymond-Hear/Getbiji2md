@@ -1844,7 +1844,7 @@ async function performApiGet(path, params = {}) {
       ? (Number.isFinite(Number(retryAfter)) ? Number(retryAfter) * 1000 : Math.max(0, Date.parse(retryAfter) - Date.now()))
       : 0;
     if (error.isQuota) error.message = `${reason === 'quota_day' ? '今日' : '本月'}接口额度已用完，进度已保留，额度恢复后可以继续同步。`;
-    if (reason === 'not_member') error.message = '请检查得到大脑会员权限和连接设置。';
+    if (reason === 'not_member') error.message = '开放平台现已对所有用户开放。请检查 API Key、Client ID 和连接设置，或稍后重试。';
     throw error;
   }
 

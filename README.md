@@ -23,7 +23,7 @@
 ## 开始使用
 
 1. 下载并解压源码，双击 `index.html`，再点「打开导出工具」。也可以通过下方的 [本地运行](#本地运行) 启动。
-2. 用得到大脑会员账号进入开放平台，获取 `API Key` 和 `Client ID`。 [得到大脑开放平台](https://www.biji.com/openapi?tab=clients) · [官方说明](https://doc.biji.com/docs/AGhfwzioqiHbv4kbObjcuStnnBg)
+2. 得到大脑开放平台现已面向所有用户开放，不需要会员。用你的账号登录开放平台，获取 `API Key` 和 `Client ID`。 [得到大脑开放平台](https://www.biji.com/openapi?tab=clients) · [官方说明](https://doc.biji.com/docs/AGhfwzioqiHbv4kbObjcuStnnBg)
 3. 在工具页点「开始设置」，填入并保存两项凭证，再点「同步笔记」。首批笔记出现后就可以筛选和预览。
 4. 打开单篇，或勾选多篇。点击「下载原文」或「下载 AI 总结」。
 
@@ -71,4 +71,4 @@ node --test tests/sync.test.cjs
 
 ## 关于作者
 
-Get2MD 由 [聆风 Raymond](https://github.com/Raymond-Hear) 维护，采用 [MIT 许可证](LICENSE) 开源。
+Get2MD 由 [聆风Raymond](https://lingfengya.cn/) 维护，采用 [MIT 许可证](LICENSE) 开源。

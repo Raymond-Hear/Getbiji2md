@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get2MD · 方向 A / Bento 撞色积木</title>
+<style>
+:root{
+  --ink:#0A0A0A; --on-ink:#FFFFFF; --paper:#FFFFFF; --surface:#F7F7F5;
+  --line:#E6E6E6; --muted:#5E5E5E;
+  --amber:#FFC000; --lilac:#C5B0F4; --cream:#F4ECD6; --pink:#EFD4D4; --lime:#DCEEB1;
+  --r:28px; --r-sm:12px; --r-btn:999px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","Hiragino Sans GB",sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.num{font-variant-numeric:tabular-nums}
+svg{display:block}
+
+/* ---- 顶栏 ---- */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 40px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);z-index:40}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.03em}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+.nav-links{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--on-ink);height:42px;padding:0 22px;border-radius:var(--r-btn);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+
+/* ---- Hero ---- */
+.hero{padding:72px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:var(--r-btn);padding:7px 14px}
+.hero h1{font-size:clamp(52px,8.2vw,104px);line-height:.94;letter-spacing:-.055em;font-weight:800;margin:28px 0 0;max-width:1000px}
+.hero h1 em{font-style:normal;background:var(--amber);padding:0 .12em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-sub{font-size:19px;color:var(--muted);max-width:620px;margin-top:24px;line-height:1.65}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.pill{height:54px;padding:0 28px;border-radius:var(--r-btn);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.pill-dark{background:var(--ink);color:var(--on-ink)}
+.pill-line{border:1.5px solid var(--ink);background:transparent}
+.pill:hover{transform:translateY(-2px)}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.trust span{font-size:12px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-btn);padding:7px 14px;display:inline-flex;align-items:center;gap:7px}
+
+/* ---- Bento ---- */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:14px;padding-bottom:22px;position:relative}
+.cell{border-radius:var(--r);overflow:hidden;position:relative;padding:20px 22px;border:1.5px solid var(--line)}
+.c-hero{grid-area:1/1/3/3}
+.a1{grid-area:1/3/2/4}.a2{grid-area:1/4/2/5}.a3{grid-area:2/3/3/4}.a4{grid-area:2/4/3/5}
+.a5{grid-area:3/1/4/3}.a6{grid-area:3/3/4/4}.a7{grid-area:3/4/4/5}
+.cell.dark{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.cell.amber{background:var(--amber);border-color:var(--amber)}
+.cell.lilac{background:var(--lilac);border-color:var(--lilac)}
+.cell.cream{background:var(--cream);border-color:var(--cream)}
+.cell.pink{background:var(--pink);border-color:var(--pink)}
+.cell.lime{background:var(--lime);border-color:var(--lime)}
+.cell.white{background:var(--paper)}
+.cell-tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.62}
+.cell h3{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-top:10px}
+.cell p{font-size:12.5px;line-height:1.55;opacity:.78;margin-top:6px}
+.cell.stack{display:flex;flex-direction:column;gap:0}
+
+/* 大卡：真实笔记列表界面 */
+.c-hero{padding:0;background:var(--paper)}
+.ui{height:100%;display:grid;grid-template-columns:150px 1fr 210px;grid-template-rows:44px 1fr}
+.ui-bar{grid-column:1/4;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:12px;font-weight:700}
+.ui-bar .dots{display:flex;gap:6px}
+.ui-bar .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.32);display:block}
+.ui-side{background:var(--surface);border-right:1px solid var(--line);padding:14px 12px}
+.ui-side b{font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:12px}
+.ui-side div{font-size:12px;font-weight:600;padding:8px 10px;border-radius:8px;margin-bottom:4px;display:flex;justify-content:space-between}
+.ui-side div.on{background:var(--ink);color:#fff}
+.ui-list{padding:12px 14px;overflow:hidden}
+.ui-list .row{display:flex;gap:10px;align-items:flex-start;padding:10px 10px;border-radius:10px;margin-bottom:3px}
+.ui-list .row.on{background:var(--amber)}
+.ui-list .row .t{font-size:12.5px;font-weight:700;line-height:1.35}
+.ui-list .row .m{font-size:10.5px;color:var(--muted);margin-top:3px}
+.ui-list .row .k{width:26px;height:26px;border-radius:7px;background:var(--surface);border:1px solid var(--line);flex:none;display:grid;place-items:center;font-size:10px;font-weight:800}
+.ui-list .row.on .k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ui-detail{background:var(--surface);border-left:1px solid var(--line);padding:14px}
+.ui-detail .lbl{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.ui-detail .body{font-size:11.5px;line-height:1.65;margin-top:10px;color:#333}
+.ui-detail .body b{display:block;font-size:13px;margin-bottom:6px}
+.ui-detail .dl{margin-top:14px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;text-align:center;padding:9px;border-radius:9px}
+
+/* 小卡内容 */
+.big-num{font-size:clamp(44px,4.4vw,64px);font-weight:800;letter-spacing:-.06em;line-height:1;margin-top:4px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.6;background:rgba(255,255,255,.62);border:1px solid rgba(0,0,0,.1);border-radius:9px;padding:9px 11px;margin-top:9px;white-space:pre-wrap;color:#2a2a2a}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:11.5px;font-weight:700;border:1.5px solid var(--ink);border-radius:var(--r-btn);padding:6px 12px;background:rgba(255,255,255,.5)}
+.chip.on{background:var(--ink);color:#fff}
+.steps-mini{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.steps-mini span{font-size:11px;font-weight:800;background:var(--ink);color:#fff;border-radius:7px;width:24px;height:24px;display:grid;place-items:center}
+
+/* 协作光标 —— 原鼠标动效的品牌化升级 */
+.cursor{position:absolute;z-index:12;display:flex;align-items:flex-start;gap:3px;pointer-events:none;animation:roam 11s ease-in-out infinite}
+.cursor svg{width:19px;height:19px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.cursor span{font-size:11px;font-weight:800;color:#fff;padding:4px 9px;border-radius:8px;margin-top:13px;white-space:nowrap}
+.cu1{left:26%;top:22%}
+.cu2{left:66%;top:60%;animation-delay:-4s}
+.cu3{left:44%;top:80%;animation-delay:-7.5s}
+@keyframes roam{0%,100%{transform:translate(0,0)}25%{transform:translate(90px,42px)}50%{transform:translate(40px,96px)}75%{transform:translate(-70px,54px)}}
+
+/* ---- 编号步骤 ---- */
+.sect{padding:66px 0;border-top:1px solid var(--line)}
+.sect-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.sect-head h2{font-size:clamp(32px,4.4vw,56px);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+.sect-head p{font-size:15px;color:var(--muted);max-width:400px;line-height:1.6}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:12px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.step{padding:26px 22px;border-right:1.5px solid var(--ink);min-height:168px;display:flex;flex-direction:column}
+.step:last-child{border-right:0}
+.step .n{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.step b{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-top:auto}
+.step small{font-size:13px;color:var(--muted);line-height:1.6;margin-top:8px}
+.step:nth-child(1){background:var(--paper)}
+.step:nth-child(2){background:var(--cream)}
+.step:nth-child(3){background:var(--lime)}
+.step:nth-child(4){background:var(--amber)}
+
+/* ---- 隐私 / FAQ ---- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{border:1.5px solid var(--line);border-radius:var(--r);padding:26px;background:var(--surface)}
+.note b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.note p{font-size:14px;line-height:1.75;color:var(--muted);margin-top:10px}
+.note.hi{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note.hi p{color:rgba(255,255,255,.7)}
+.note .ic{width:34px;height:34px;border:1.5px solid currentColor;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;opacity:.8}
+.faq{border-top:1.5px solid var(--ink)}
+.faq details{border-bottom:1.5px solid var(--line);padding:20px 4px}
+.faq summary{font-size:17px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:400;line-height:1;flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq p{font-size:14px;line-height:1.75;color:var(--muted);margin-top:14px;max-width:760px}
+
+/* ---- CTA / 页脚 ---- */
+.cta{background:var(--ink);color:#fff;border-radius:var(--r);padding:56px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.cta h2{font-size:clamp(32px,4.4vw,56px);font-weight:800;letter-spacing:-.045em;line-height:1.03}
+.cta p{color:rgba(255,255,255,.6);font-size:15px;margin-top:12px}
+.cta .pill{background:var(--amber);color:var(--ink)}
+footer{padding:48px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.foot b{color:var(--ink);font-size:15px;letter-spacing:-.03em}
+.foot a:hover{color:var(--ink)}
+.foot-col{display:flex;flex-direction:column;gap:9px}
+
+@media(max-width:900px){
+  .wrap{padding:0 22px}.nav{padding:16px 22px}.nav-links{display:none}
+  .hero{padding:48px 0 28px}.hero h1{font-size:clamp(42px,10vw,64px)}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(150px,auto)}
+  .c-hero,.a1,.a2,.a3,.a4,.a5,.a6,.a7{grid-area:auto}
+  .c-hero{grid-column:1/-1;min-height:300px}
+  .ui{grid-template-columns:110px 1fr}.ui-detail{display:none}.ui-bar{grid-column:1/3}
+  .steps4{grid-template-columns:1fr 1fr}.step{border-bottom:1.5px solid var(--ink)}.step:nth-child(2){border-right:0}
+  .two{grid-template-columns:1fr}.cta{padding:36px 26px}.cursor{display:none!important}
+}
+@media(max-width:560px){
+  .bento{grid-template-columns:1fr;grid-auto-rows:minmax(142px,auto)}
+  .c-hero{grid-column:1;min-height:280px}.ui{grid-template-columns:1fr}.ui-side{display:none}
+  .steps4{grid-template-columns:1fr}.step{border-right:0}
+  .hero-sub{font-size:16px}.pill{height:48px;padding:0 20px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand"><span class="brand-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10M3 8h7M3 11.5h8"/></svg></span>Get2MD</div>
+  <div class="nav-links"><a href="#features">产品功能</a><a href="#steps">怎么开始</a><a href="#privacy">隐私说明</a><a href="#faq">常见问题</a></div>
+  <a class="nav-cta" href="#">打开导出工具 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+</nav>
+
+<header class="hero wrap">
+  <span class="eyebrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="4.5"/><path d="M6 3.6V6l1.8 1.2"/></svg>For Dedao Brain · V0.1 Open Source</span>
+  <h1>把得到大脑笔记<br><em>带回写作流</em></h1>
+  <p class="hero-sub">下载原文或 AI 总结，方便本地备份、归档和迁移。凭证和笔记只留在你自己的浏览器里。</p>
+  <div class="hero-actions">
+    <a class="pill pill-dark" href="#">打开导出工具 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a class="pill pill-line" href="#steps">先看怎么用</a>
+  </div>
+  <div class="trust">
+    <span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>本地浏览器处理</span>
+    <span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8l3.5 3.5L13.5 4"/></svg>先预览再导出</span>
+    <span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11M2.5 8h11"/></svg>MIT 开源</span>
+    <span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5l5.5 2v4.2c0 3.2-2.3 5.6-5.5 6.8-3.2-1.2-5.5-3.6-5.5-6.8V3.5z"/></svg>无需登录</span>
+  </div>
+</header>
+
+<section class="wrap bento" id="features">
+
+  <div class="cell white c-hero">
+    <div class="ui">
+      <div class="ui-bar"><div class="dots"><i></i><i></i><i></i></div><span>Get2MD / 笔记导出</span><span class="num">已整理 128 篇</span></div>
+      <div class="ui-side"><b>知识库</b><div class="on">全部 <span class="num">128</span></div><div>写作素材 <span class="num">42</span></div><div>课程笔记 <span class="num">36</span></div><div>产品思考 <span class="num">28</span></div><div>待归档 <span class="num">22</span></div></div>
+      <div class="ui-list">
+        <div class="row on"><span class="k">01</span><div><div class="t">如何建立自己的知识索引</div><div class="m">写作素材 · 2026-11-28 · 文本</div></div></div>
+        <div class="row"><span class="k">02</span><div><div class="t">《营销管理》第 16 版读书笔记</div><div class="m">课程笔记 · 2026-11-24 · 图文</div></div></div>
+        <div class="row"><span class="k">03</span><div><div class="t">关于长期主义的三段摘录</div><div class="m">产品思考 · 2026-11-19 · 链接</div></div></div>
+        <div class="row"><span class="k">04</span><div><div class="t">访谈录音：内容创业复盘</div><div class="m">待归档 · 2026-11-12 · 录音</div></div></div>
+      </div>
+      <div class="ui-detail"><span class="lbl">原文 / AI 总结</span><div class="body"><b>如何建立自己的知识索引</b>索引不是目录，而是一张能把你带回原文的网。先按主题收拢，再给每条笔记留一个可检索的钩子……</div><div class="dl">下载 Markdown ↓</div></div>
+    </div>
+  </div>
+
+  <div class="cell amber stack a1"><span class="cell-tag">Local first</span><div class="big-num num">0</div><h3>次上传到服务器</h3><p>浏览器直连开放平台，项目方不接收凭证或笔记。</p></div>
+  <div class="cell lilac stack a2"><span class="cell-tag">Markdown out</span><h3>干净、可迁移</h3><div class="code"># 如何建立自己的知识索引
+> 索引不是目录，而是一张网。
+- [x] 按主题收拢 · 留检索钩子</div></div>
+  <div class="cell cream stack a3"><span class="cell-tag">Filter</span><h3>先缩小范围</h3><p>知识库、标签、类型、时间段、关键词。</p><div class="chips"><span class="chip on">我的知识库</span><span class="chip">写作</span><span class="chip">Markdown</span><span class="chip">最近使用</span></div></div>
+  <div class="cell pink stack a4"><span class="cell-tag">Workflow</span><h3>同步 → 筛选 → 预览 → 导出</h3><p>串行请求、限流退避、断点续传，进度写在本地。</p><div class="steps-mini"><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+  <div class="cell lime stack a5"><span class="cell-tag">Batch export</span><h3>单篇 .md，多篇 .zip</h3><p>严格区分原文与 AI 总结，保留图片链接；打包在浏览器里完成，不经过任何服务端。</p></div>
+  <div class="cell dark stack a6"><span class="cell-tag" style="opacity:.55">Resume</span><h3>下次接着来</h3><p>刷新页面后恢复已加载的笔记和筛选条件，适合分批整理与备份。</p></div>
+  <div class="cell white stack a7"><span class="cell-tag">Open source</span><h3>MIT 开源，可自行审查</h3><p>没有登录、没有数据库、没有云同步。想确认数据去了哪里，直接看源码。</p><div class="chips" style="margin-top:auto"><span class="chip on">GitHub 项目源码 ↗</span></div></div>
+
+  <div class="cursor cu1"><svg viewBox="0 0 18 18" fill="#7C5CFF" stroke="#000" stroke-width="1"><path d="M1 1l6 15 2.5-6.5L16 7z"/></svg><span style="background:#7C5CFF">正在筛选</span></div>
+  <div class="cursor cu2"><svg viewBox="0 0 18 18" fill="#E8564B" stroke="#000" stroke-width="1"><path d="M1 1l6 15 2.5-6.5L16 7z"/></svg><span style="background:#E8564B">导出到第 3 篇</span></div>
+  <div class="cursor cu3"><svg viewBox="0 0 18 18" fill="#1E9E6A" stroke="#000" stroke-width="1"><path d="M1 1l6 15 2.5-6.5L16 7z"/></svg><span style="background:#1E9E6A">打包完成</span></div>
+</section>
+
+<section class="sect wrap" id="steps">
+  <div class="sect-head"><div><span class="kicker">Four steps</span><h2>四步完成导出</h2></div><p>在得到大脑开放平台获取 API Key 和 Client ID，再到工具页填写。凭证保存在当前浏览器。</p></div>
+  <div class="steps4">
+    <div class="step"><span class="n num">01 / 连接</span><b>填写凭证</b><small>API Key 和 Client ID 只存在本地。</small></div>
+    <div class="step"><span class="n num">02 / 同步</span><b>读取笔记</b><small>首次全量，之后可继续或重新同步。</small></div>
+    <div class="step"><span class="n num">03 / 筛选</span><b>找到需要的</b><small>按知识库、标签、类型、时间缩小范围。</small></div>
+    <div class="step"><span class="n num">04 / 导出</span><b>预览后下载</b><small>原文与 AI 总结分开，单篇或批量。</small></div>
+  </div>
+</section>
+
+<section class="sect wrap" id="privacy">
+  <div class="sect-head"><div><span class="kicker">Privacy</span><h2>数据只在你这里</h2></div><p>了解浏览器保存哪些信息，以及笔记从哪里读取。</p></div>
+  <div class="two">
+    <div class="note"><div class="ic"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg></div><b>本地缓存</b><p>连接凭证和已同步的笔记缓存在当前浏览器。你可以在连接设置中清除本地配置。</p></div>
+    <div class="note"><div class="ic"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.5l5.5 2v4.2c0 3.2-2.3 5.6-5.5 6.8-3.2-1.2-5.5-3.6-5.5-6.8V3.5z"/><path d="M5.8 8l1.6 1.6 3-3.2"/></svg></div><b>浏览器直连</b><p>浏览器直接向得到大脑开放平台请求笔记。项目方不接收你的连接凭证或笔记内容。</p></div>
+    <div class="note hi" style="grid-column:1/3"><div class="ic"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2l6 11H2z"/><path d="M8 6.5v3M8 11.3v.2"/></svg></div><b>API Key 属于敏感信息</b><p>建议只在你信任的设备和浏览器里使用，不要把真实凭证发给别人，也不要放进公开截图、教程或仓库。</p></div>
+  </div>
+</section>
+
+<section class="sect wrap" id="faq">
+  <div class="sect-head"><div><span class="kicker">FAQ</span><h2>常见问题</h2></div><p>连接、同步和导出时的常见问题。</p></div>
+  <div class="faq">
+    <details open><summary>第一次同步失败怎么办？</summary><p>确认已填写 API Key 和 Client ID；开放平台现已面向所有用户开放，不需要会员；稍等片刻再点击同步或继续同步。</p></details>
+    <details><summary>看到 429 是什么意思？</summary><p>开放平台触发了限流。工具会自动退避并重试，也可以稍后再继续同步，已加载的笔记不会丢。</p></details>
+    <details><summary>为什么"我的知识库"可能是空的？</summary><p>需要先完成一次同步；另外账号下的知识库权限也会影响列表内容。同步完成后筛选条件才会可用。</p></details>
+    <details><summary>图片会一起导出吗？</summary><p>Markdown 中保留原文的图片链接。若需要完全离线的图片副本，请在得到大脑中另行确认原图权限。</p></details>
+    <details><summary>刷新页面后还要重新加载吗？</summary><p>不需要。已加载的笔记和筛选条件写在本地，下次打开会自动恢复，适合分批整理。</p></details>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:66px;padding-bottom:56px">
+  <div class="cta">
+    <div><h2>开始导出你的笔记</h2><p>保存一份本地 Markdown 备份，把内容带回你自己的写作流。</p></div>
+    <a class="pill" href="#">打开导出工具 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </div>
+</section>
+
+<footer class="wrap"><div class="foot">
+  <div class="foot-col"><b>Get2MD</b><span>把得到大脑笔记导出为 Markdown</span><span style="margin-top:8px;opacity:.7">Copyright 2026 聆风Raymond.</span></div>
+  <div class="foot-col"><b style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.6">产品</b><a href="#">打开工具</a><a href="#">使用帮助</a><a href="#">FAQ 页面</a></div>
+  <div class="foot-col"><b style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.6">开源</b><a href="#">GitHub 源码</a><a href="#">GitHub Issues</a><a href="#">MIT License</a></div>
+</div></footer>
+
+</body>
+</html>

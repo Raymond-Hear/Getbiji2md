@@ -4,272 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Get2MD 帮助中心：查看得到大脑内容导出的常见问题，以及知识库整理、导出单篇笔记、批量导出的使用说明。">
-  <meta property="og:title" content="Get2MD 帮助中心">
+  <meta property="og:title" content="使用帮助｜Get2MD">
   <meta property="og:description" content="遇到同步、筛选、导出问题时先看这里，也可以快速找到知识库整理、导出单篇笔记、批量导出的入口。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://get2md.lingfengraymond.top/help.html">
   <meta property="og:image" content="https://get2md.lingfengraymond.top/icons/icon512.png">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#131718">
+  <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://get2md.lingfengraymond.top/help.html">
   <link rel="manifest" href="site.webmanifest">
   <link rel="icon" type="image/png" sizes="16x16" href="icons/icon16.png">
   <link rel="icon" type="image/png" sizes="48x48" href="icons/icon48.png">
   <link rel="icon" type="image/png" sizes="128x128" href="icons/icon128.png">
   <link rel="apple-touch-icon" href="icons/icon512.png">
-  <title>帮助中心｜Get2MD</title>
-  <style>
-    :root {
-      --bg: #131718;
-      --paper: #f3f0ea;
-      --ink: #17201d;
-      --muted: #63716b;
-      --line: rgba(23, 32, 29, 0.12);
-      --brand: #f08a39;
-      --brand-dark: #de7424;
-      --teal: #2e8f81;
-      --surface: rgba(255, 254, 250, 0.86);
-      --shadow: 0 22px 54px rgba(15, 18, 20, 0.12);
-      --radius: 8px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 16% 8%, rgba(240, 138, 57, 0.22), transparent 22%),
-        radial-gradient(circle at 84% 10%, rgba(46, 143, 129, 0.16), transparent 20%),
-        linear-gradient(180deg, #161a1b 0%, #101415 22%, var(--paper) 22%, var(--paper) 100%);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 34px;
-      opacity: 0.48;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .page {
-      position: relative;
-      width: min(980px, calc(100vw - 32px));
-      margin: 0 auto;
-      padding: 24px 0 72px;
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      font-weight: 850;
-    }
-
-    .brand img {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-      color: #1d120a;
-      box-shadow: 0 16px 32px rgba(240, 138, 57, 0.22);
-      border-color: transparent;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #edf0eb;
-      border-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .hero {
-      padding: clamp(28px, 6vw, 54px);
-      border-radius: var(--radius);
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
-        radial-gradient(circle at 60% 34%, rgba(255, 196, 120, 0.24), transparent 24%),
-        linear-gradient(130deg, #231f1b 10%, #1a1e1f 56%, #121516 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
-      color: #edf0eb;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #f7d1a5;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      max-width: 760px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(38px, 7vw, 72px);
-      line-height: 1.02;
-      font-weight: 700;
-    }
-
-    .lead {
-      max-width: 720px;
-      margin-top: 20px;
-      color: #c7cfca;
-      font-size: 17px;
-      line-height: 1.9;
-    }
-
-    .faq {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .section-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .chip-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 38px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-      color: #edf0eb;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .section-block {
-      margin-top: 22px;
-    }
-
-    .section-title {
-      margin-bottom: 10px;
-      font-size: 28px;
-      line-height: 1.15;
-    }
-
-    .section-lead {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.85;
-    }
-
-    .card {
-      padding: 22px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: var(--shadow);
-    }
-
-    .card h2 {
-      font-size: 19px;
-      margin-bottom: 10px;
-    }
-
-    .card p,
-    .card li {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.85;
-    }
-
-    .card ul {
-      margin-left: 20px;
-    }
-
-    .note {
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .note a {
-      color: var(--teal);
-      font-weight: 850;
-      text-decoration: none;
-      border-bottom: 1px solid rgba(46, 143, 129, 0.24);
-    }
-
-    @media (max-width: 760px) {
-      .faq {
-        grid-template-columns: 1fr;
-      }
-
-      .nav {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .nav-actions,
-      .btn {
-        width: 100%;
-      }
-    }
-  </style>
+  <title>使用帮助｜Get2MD</title>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
   <main class="page">
-    <nav class="nav" aria-label="常见问题导航">
+    <nav class="nav" aria-label="使用帮助导航">
       <a class="brand" href="index.html" aria-label="返回 Get2MD 首页">
         <img src="icons/icon128.png" alt="">
         <span>Get2MD</span>
@@ -277,6 +30,7 @@
       <div class="nav-actions">
         <a class="btn btn-secondary" href="index.html">返回介绍</a>
         <a class="btn btn-secondary" href="privacy.html">隐私说明</a>
+        <a class="btn btn-secondary" href="https://github.com/Raymond-Hear/Getbiji2md/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a>
         <a class="btn btn-primary" href="app.html">打开导出工具</a>
       </div>
     </nav>
@@ -284,7 +38,7 @@
     <section class="hero">
       <span class="eyebrow">Help Center</span>
       <h1>使用帮助</h1>
-      <p class="lead">查找连接、同步、筛选和导出的操作说明。</p>
+      <p class="lead">查找连接、同步、筛选和导出的操作说明。得到大脑开放平台现已面向所有用户开放，不需要会员。</p>
       <div class="section-links" aria-label="帮助页快速入口">
         <a class="chip-link" href="#faq-overview">常见问题</a>
         <a class="chip-link" href="#knowledge-base-export">知识库整理</a>
@@ -293,12 +47,12 @@
       </div>
     </section>
 
-    <section id="faq-overview" class="faq" aria-label="常见问题列表">
+    <section id="faq-overview" class="faq" aria-label="常见问题列表" style="margin-top:8px;">
       <article class="card">
         <h2>同步失败怎么办？</h2>
         <ul>
           <li>确认你已经填写 API Key 和 Client ID。</li>
-          <li>确认当前得到大脑账号有开放平台能力和会员权限。</li>
+          <li>得到大脑开放平台现已对所有用户开放，不需要会员；用你的账号登录开放平台即可获取凭证。</li>
           <li>稍等片刻，再点击同步或继续同步。</li>
         </ul>
       </article>
@@ -325,11 +79,12 @@
 
       <article class="card">
         <h2>问题还是没解决？</h2>
-        <p>可以到 GitHub 反馈问题。请描述你正在做什么、看到什么提示、使用什么浏览器；不要贴真实 API Key、Client ID 或 Token。</p>
+        <p>可以到 <a href="https://github.com/Raymond-Hear/Getbiji2md/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 反馈。请描述你正在做什么、看到什么提示、使用什么浏览器；不要贴真实 API Key、Client ID 或 Token。</p>
       </article>
     </section>
 
-    <p class="note">如果需要提交问题，请使用 <a href="https://github.com/Raymond-Hear/Getbiji2md/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a>。</p>
+    <p class="note">如果需要提交问题，请使用 <a href="https://github.com/Raymond-Hear/Getbiji2md/issues" target="_blank" rel="noopener noreferrer">GitHub Issue</a>。公开反馈时请遮盖凭证并移除私人笔记内容。</p>
+
     <section id="knowledge-base-export" class="section-block" aria-label="知识库内容整理说明">
       <h2 class="section-title">知识库内容整理</h2>
       <p class="section-lead">先选择知识库，再用标签和关键词找出需要的笔记。</p>
@@ -374,6 +129,11 @@
         </article>
       </div>
     </section>
+
+    <footer class="site-footer">
+      <span>Get2MD · A project by <a href="https://lingfengya.cn/" target="_blank" rel="noopener noreferrer">聆风Raymond</a></span>
+      <span><a href="https://github.com/Raymond-Hear/Getbiji2md/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a> · Open Source · Local First · MIT License</span>
+    </footer>
   </main>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

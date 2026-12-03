@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Get2MD 工具页：先把得到大脑内容整理到眼前，再筛选、预览并导出 Markdown。">
+  <meta name="description" content="Get2MD 工具页：先把得到大脑内容整理到眼前，再筛选、预览并导出 Markdown。得到大脑开放平台现已面向所有用户开放，无需会员。">
   <meta property="og:title" content="Get2MD 工具页｜先整理，再导出得到大脑内容">
   <meta property="og:description" content="连接得到大脑内容后，先筛选和确认，再把原文或 AI 总结导出到你自己的知识库。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://get2md.lingfengraymond.top/app.html">
   <meta property="og:image" content="https://get2md.lingfengraymond.top/icons/icon512.png">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#131718">
+  <meta name="theme-color" content="#F7F4EC">
   <link rel="canonical" href="https://get2md.lingfengraymond.top/app.html">
   <link rel="manifest" href="site.webmanifest">
   <link rel="icon" type="image/png" sizes="16x16" href="icons/icon16.png">
@@ -1425,72 +1425,73 @@
       }
     }
 
-    /* Unified product theme */
+    /* 站点统一主题 · 与 assets/home.css 同一套令牌
+       暖米纸 + 墨黑 + 橄榄绿 + 复古橙，衬线标题、等宽标签、1px 细线 */
     :root {
-      --bg: #131718;
-      --bg-accent: #1a2021;
-      --surface: rgba(255, 254, 250, 0.92);
-      --surface-strong: #fffefa;
-      --surface-soft: #f3f0ea;
-      --line: rgba(23, 32, 29, 0.1);
-      --line-strong: rgba(23, 32, 29, 0.2);
-      --text: #17201d;
-      --muted: #63716b;
-      --brand: #f08a39;
-      --brand-strong: #de7424;
-      --brand-soft: rgba(240, 138, 57, 0.14);
-      --teal: #2e8f81;
-      --teal-soft: rgba(46, 143, 129, 0.12);
-      --shadow: 0 22px 54px rgba(15, 18, 20, 0.12);
-      --radius-xl: 18px;
-      --radius-lg: 14px;
-      --radius-md: 12px;
+      --bg: #F7F4EC;
+      --bg-accent: #F1EDE2;
+      --surface: #FCFBF6;
+      --surface-strong: #FCFBF6;
+      --surface-soft: #F1EDE2;
+      --line: #DBD4C4;
+      --line-strong: #C3BAA6;
+      --text: #1B1A16;
+      --muted: #7C7669;
+      --brand: #AE552A;
+      --brand-strong: #8C3F1C;
+      --brand-soft: #F4E6D8;
+      --teal: #4B5D36;
+      --teal-soft: #E8ECDF;
+      --shadow: 0 1px 0 rgba(27, 26, 22, .05);
+      --radius-xl: 3px;
+      --radius-lg: 3px;
+      --radius-md: 3px;
       --radius-sm: 999px;
+
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
     }
 
     body {
-      font-family: "Avenir Next", "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
-      background:
-        radial-gradient(circle at 16% 8%, rgba(240, 138, 57, 0.22), transparent 24%),
-        radial-gradient(circle at 84% 10%, rgba(46, 143, 129, 0.16), transparent 22%),
-        linear-gradient(180deg, #161a1b 0%, #101415 24%, #f3f0ea 24%, #f3f0ea 100%);
+      font-family: var(--sans);
+      font-variant-numeric: tabular-nums;
+      background: var(--bg);
     }
 
-    body::before {
-      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 34px;
-      opacity: 0.5;
-    }
+    body::before { display: none; }
 
     .hero,
     .panel,
     .note-detail,
     .settings-modal {
-      border-color: rgba(255, 255, 255, 0.72);
+      border-color: var(--line);
+      box-shadow: none;
     }
 
-    .btn {
-      border-radius: 999px;
-    }
+    .btn { border-radius: 2px; font-family: var(--sans); }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--brand), var(--brand-strong));
-      color: #1d120a;
-      box-shadow: 0 16px 32px rgba(240, 138, 57, 0.22);
-      border-color: transparent;
+      background: var(--text);
+      color: var(--surface);
+      box-shadow: none;
+      border-color: var(--text);
     }
+    .btn-primary:hover { background: var(--teal); border-color: var(--teal); }
 
     .btn-accent {
-      background: #174c45;
-      box-shadow: 0 14px 28px rgba(23, 76, 69, 0.16);
-      border-color: transparent;
+      background: var(--brand);
+      color: #FCFBF6;
+      box-shadow: none;
+      border-color: var(--brand);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #edf0eb;
-      border-color: rgba(255, 255, 255, 0.1);
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line-strong);
     }
+    .btn-secondary:hover { background: var(--surface-soft); border-color: var(--text); }
 
     .panel,
     .note-detail,
@@ -1500,94 +1501,70 @@
     .dropdown-panel,
     .stat-card,
     .workflow-step {
-      background: rgba(255, 254, 250, 0.82);
+      background: var(--surface);
     }
 
-    .brand-mark {
-      border-radius: 12px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
-    }
+    .brand-mark { border-radius: 4px; box-shadow: none; }
 
-    h1 {
-      letter-spacing: 0;
-    }
+    h1 { font-family: var(--serif); letter-spacing: -.03em; }
 
-    .container {
-      padding-top: 24px;
-    }
+    .container { padding-top: 28px; }
 
     .hero {
       display: grid;
-      gap: 24px;
+      gap: 26px;
       padding: 34px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02)),
-        radial-gradient(circle at 58% 36%, rgba(255, 196, 120, 0.24), transparent 24%),
-        linear-gradient(130deg, #231f1b 10%, #1a1e1f 56%, #121516 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
-      color: #edf0eb;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: none;
+      color: var(--text);
     }
 
-    .hero::after {
-      background: radial-gradient(circle, rgba(240, 138, 57, 0.16), transparent 68%);
-    }
+    .hero::after { display: none; }
 
-    .hero-top {
-      align-items: flex-start;
-    }
+    .hero-top { align-items: flex-start; }
 
     .eyebrow {
-      background: rgba(255, 255, 255, 0.06);
-      color: #f7d1a5;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: transparent;
+      color: var(--teal);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .12em;
     }
 
-    .hero-badge {
-      background: rgba(46, 143, 129, 0.14);
-      color: #9be0d4;
-    }
+    .hero-badge { background: var(--teal-soft); color: var(--teal); font-family: var(--mono); }
 
     .brand-copy p,
     .hero-note,
     .credit-line,
     .version-note,
-    .version-note a {
-      color: #c7cfca;
-    }
+    .version-note a { color: var(--muted); }
 
     .credit-line a,
     .version-note a {
-      color: #f7d1a5;
+      color: var(--brand);
       text-decoration: none;
-      border-bottom: 1px solid rgba(247, 209, 165, 0.2);
+      border-bottom: 1px solid var(--line-strong);
     }
 
-    .hero-stats {
-      gap: 14px;
-    }
+    .hero-stats { gap: 14px; }
 
-    .stat-card {
-      border: 1px solid rgba(23, 32, 29, 0.08);
-    }
-
+    .stat-card { border: 1px solid var(--line); }
     .stat-label {
-      color: #6c7973;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
 
-    .workflow-strip {
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .workflow-step {
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      box-shadow: 0 14px 32px rgba(15, 18, 20, 0.06);
-    }
-
+    .workflow-strip { gap: 14px; margin-bottom: 22px; }
+    .workflow-step { border: 1px solid var(--line); box-shadow: none; }
     .workflow-step span {
-      background: rgba(240, 138, 57, 0.14);
-      color: #d86f22;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-family: var(--mono);
     }
 
     .topbar-actions {
@@ -1595,13 +1572,12 @@
       z-index: 3;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: flex-end;
+      gap: 8px;
     }
 
-    .topbar-actions .btn {
-      min-height: 42px;
-      padding: 0 16px;
-    }
+    .topbar-actions .btn { min-height: 40px; padding: 0 15px; }
 
     .guide-strip {
       display: flex;
@@ -1610,33 +1586,17 @@
       gap: 16px;
       margin: 0 0 22px;
       padding: 18px 20px;
-      border: 1px solid rgba(23, 32, 29, 0.08);
-      border-radius: 8px;
-      background: rgba(255, 254, 250, 0.82);
-      box-shadow: 0 14px 32px rgba(15, 18, 20, 0.06);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--brand);
+      border-radius: 2px;
+      background: var(--surface);
+      box-shadow: none;
     }
 
-    .guide-strip-copy {
-      display: grid;
-      gap: 6px;
-    }
-
-    .guide-strip-copy strong {
-      font-size: 16px;
-    }
-
-    .guide-strip-copy p {
-      color: #6c7973;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .guide-strip-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
+    .guide-strip-copy { display: grid; gap: 6px; }
+    .guide-strip-copy strong { font-size: 16px; font-family: var(--serif); }
+    .guide-strip-copy p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .guide-strip-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
   </style>
   <link rel="stylesheet" href="assets/tool.css">
 </head>
@@ -1659,6 +1619,7 @@
           </div>
           <div class="topbar-actions">
             <a class="btn btn-secondary" href="index.html">返回介绍</a>
+            <a class="btn btn-secondary" href="https://github.com/Raymond-Hear/Getbiji2md/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a>
             <button id="openSettingsBtn" class="btn btn-secondary">连接设置</button>
             <button id="refreshBtn" class="btn btn-primary">同步笔记</button>
           </div>
@@ -1680,10 +1641,10 @@
           </div>
           <div class="hero-meta">
             <div class="credit-line">
-              维护者：<a href="https://github.com/Raymond-Hear" target="_blank" rel="noopener noreferrer">聆风Raymond</a>
+              维护者：<a href="https://lingfengya.cn/" target="_blank" rel="noopener noreferrer">聆风Raymond</a>
             </div>
             <div class="version-note">
-              V0.1 开源测试版 · 面向得到大脑内容整理的本地优先工具 · <a href="https://github.com/Raymond-Hear/Getbiji2md" target="_blank" rel="noopener noreferrer">查看项目源码</a>
+              V0.1 开源测试版 · 面向得到大脑内容整理的本地优先工具 · <a href="https://github.com/Raymond-Hear/Getbiji2md" target="_blank" rel="noopener noreferrer">查看项目源码</a> · <a href="https://github.com/Raymond-Hear/Getbiji2md/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a>
             </div>
           </div>
         </div>
@@ -1835,7 +1796,7 @@
           <li><a class="guide-link" href="https://www.biji.com/openapi?tab=clients" target="_blank" rel="noopener noreferrer">打开得到大脑开放平台<span class="link-badge">获取</span></a></li>
           <li>复制 API Key 和 Client ID。</li>
         </ol>
-        <p class="member-note">开放平台能力需要得到大脑会员。还没有会员？<a href="https://www.biji.com/i/0D8SZ0N4E3?os=ANDROID&referral=0D8SZ0N4E3&trace=eyJzX3VzZXJfaWQiOjEyMDIwOCwic19lbnRpdHlfdHlwZSI6Imludml0ZV9yZWZlcnJhbCIsInNfZW50aXR5X2lkIjoiNjhlMDA0OWY4ZTM0ZmNiNGQ2NGQ1MWM1In0%3D&uid=XyZzEwqy" target="_blank" rel="noopener noreferrer">领取 3 天体验</a>。</p>
+        <p class="member-note">得到大脑开放平台现已面向所有用户开放，不需要会员。用你的账号登录开放平台，即可获取 API Key 和 Client ID。</p>
       </div>
       <div class="privacy-note settings-step is-active" data-settings-step="0">
         连接凭证保存在当前浏览器。
